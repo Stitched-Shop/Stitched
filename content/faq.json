@@ -1,0 +1,32 @@
+{
+  "heading": "faq",
+  "questions": [
+    {
+      "question": "delivery",
+      "answer": "we post within the UK. orders are sent within a few days of purchase and you will get an email when yours is on its way. [add delivery price and timings]"
+    },
+    {
+      "question": "returns",
+      "answer": "if it is not right, get in touch within 14 days and send it back unworn for a refund. [confirm returns policy]"
+    },
+    {
+      "question": "care",
+      "answer": "cool wash, inside out. dry flat. no tumble dryer. the stitching is made to last, so a gentle wash is all it needs."
+    },
+    {
+      "question": "sizing",
+      "answer": "every piece is a one-off, so check the measurements on its page. they are taken with the piece laid flat."
+    },
+    {
+      "question": "will you restock a piece?",
+      "answer": "no. every piece is a 1 of 1. when it has been rehomed, it stays on the site with a stamp, but it will not come back."
+    },
+    {
+      "question": "when is the next drop?",
+      "answer": "see the drops page for the countdown, and sign up for early access."
+    }
+  ],
+  "contact_heading": "contact",
+  "contact_text": "questions about a piece, an order or anything else. we'll get back to you.",
+  "contact_thanks": "thanks. we'll be in touch."
+}

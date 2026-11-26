@@ -1,0 +1,20 @@
+{
+  "kicker": "cockermouth, cumbria",
+  "heading": "our story",
+  "intro": "stitched. is a Young Enterprise student company at Cockermouth School. we design, sew, photograph and sell every piece ourselves.",
+  "intro_more": "it started with a simple idea: there are already enough good clothes out there. they just need a second go.",
+  "team_photo": "",
+  "team_caption": "the stitched. team",
+  "sections": [
+    {
+      "heading": "secondhand first",
+      "lead": "fast fashion makes too much, too quickly, and most of it ends up thrown away.",
+      "text": "we would rather start with what already exists. every stitched. piece began as a secondhand jumper or hoodie, and gets a second life instead of a bin bag."
+    },
+    {
+      "heading": "where the fabric comes from",
+      "lead": "rescued scraps and secondhand pieces. that's it.",
+      "text": "our panels come from offcuts, old blankets, shirts and denim that would otherwise be thrown out. no two bits of fabric are the same, which is why no two pieces are either."
+    }
+  ]
+}
