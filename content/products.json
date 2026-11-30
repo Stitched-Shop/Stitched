@@ -44,5 +44,28 @@
     "chest": "",
     "length": "",
     "sleeve": ""
+  },
+  {
+    "name": "Stussy Reworked Jumper",
+    "type": "jumper",
+    "size": "M",
+    "price": "18",
+    "sold": false,
+    "photo": "/images/uploads/ye-photoshoot-1-010.webp",
+    "closeup": "/images/uploads/ye-photoshoot-1-013.webp",
+    "gallery": [
+      "/images/uploads/ye-photoshoot-1-009.webp",
+      "/images/uploads/ye-photoshoot-1-007.webp",
+      "/images/uploads/ye-photoshoot-1-012.webp",
+      "/images/uploads/ye-photoshoot-1-008.webp"
+    ],
+    "before": "",
+    "description": "soft pink crewneck with a raw-edged stüssy logo panel sewn onto the back. quiet at the front, loud behind.",
+    "origin": "Sourced Locally",
+    "materials": "",
+    "care": "",
+    "chest": "",
+    "length": "",
+    "sleeve": ""
   }
 ]
