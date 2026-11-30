@@ -45,7 +45,7 @@
   const Pages = {};
 
   Pages.home = () => {
-    const latest = D.products.filter(p => !p.sold).slice(0, 3).concat(D.products.filter(p => p.sold).slice(0, 1));
+    const avail = D.products.filter(p => !p.sold), latest = avail.slice(0, 8).concat(avail.length < 8 ? D.products.filter(p => p.sold).slice(0, 1) : []);
     const h = S('home'), g = S('general');
     const hero = D.products.find(p => p.id === String(h.hero_piece || '').toLowerCase()) || D.products[0];
     if (!hero) return `<section class="sec"><h1 class="emb huge">${t(h.heading)}</h1><p class="lede">${t(h.intro)}</p></section>`;
