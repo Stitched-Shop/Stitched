@@ -67,5 +67,27 @@
     "chest": "",
     "length": "",
     "sleeve": ""
+  },
+  {
+    "name": "8 Ball Hoodie",
+    "type": "hoodie",
+    "size": "M",
+    "price": "15",
+    "sold": false,
+    "photo": "/images/uploads/ye-photoshoot-1-022.webp",
+    "closeup": "/images/uploads/ye-photoshoot-1-024.webp",
+    "gallery": [
+      "/images/uploads/ye-photoshoot-1-021.webp",
+      "/images/uploads/ye-photoshoot-1-026.webp",
+      "/images/uploads/ye-photoshoot-1-023.webp"
+    ],
+    "before": "",
+    "description": "blue marl hoodie with an 8-ball on the back, made from white floral cotton, raw-edged, with the 8 hand-stitched in pink. plain at the front.",
+    "origin": "",
+    "materials": "",
+    "care": "",
+    "chest": "",
+    "length": "",
+    "sleeve": ""
   }
 ]
