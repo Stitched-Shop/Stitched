@@ -21,5 +21,28 @@
     "chest": "",
     "length": "",
     "sleeve": ""
+  },
+  {
+    "name": "Whale Shark Hoodie",
+    "type": "hoodie",
+    "size": "M",
+    "price": "20",
+    "sold": false,
+    "photo": "/images/uploads/ye-photoshoot-1-016.webp",
+    "closeup": "/images/uploads/ye-photoshoot-1-019.webp",
+    "gallery": [
+      "/images/uploads/ye-photoshoot-1-015.webp",
+      "/images/uploads/ye-photoshoot-1-020.webp",
+      "/images/uploads/ye-photoshoot-1-018.webp",
+      "/images/uploads/ye-photoshoot-1-017.webp"
+    ],
+    "before": "",
+    "description": "Pullover hoodie with a whale shark cut into the back, raw-edged, over a panel of textured blue like deep water. clean from the front. the good bit's behind you.",
+    "origin": "",
+    "materials": "",
+    "care": "",
+    "chest": "",
+    "length": "",
+    "sleeve": ""
   }
 ]
