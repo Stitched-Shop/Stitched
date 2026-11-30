@@ -7,36 +7,8 @@
   const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
   if (RM) root.classList.add('rm');
   gsap.registerPlugin(ScrollTrigger, Flip);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-
-  /* ---------- sound (off by default) ---------- */
-  const SFX = {
-    on: false, ctx: null,
-    noise(dur, freq, gain) {
-      if (!this.on) return;
-      const c = this.ctx, b = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-      s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = gain;
-      s.connect(f); f.connect(g); g.connect(c.destination); s.start();
-    },
-    tick() { this.noise(.035, 2600, .25); },
-    rustle() { this.noise(.3, 900, .08); },
-    thud() {
-      if (!this.on) return;
-      const c = this.ctx, o = c.createOscillator(), g = c.createGain();
-      o.frequency.setValueAtTime(110, c.currentTime); o.frequency.exponentialRampToValueAtTime(38, c.currentTime + .2);
-      g.gain.setValueAtTime(.5, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .25);
-      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .26);
-    }
-  };
-  $('#sound').addEventListener('click', e => {
-    SFX.on = !SFX.on;
-    if (SFX.on && !SFX.ctx) SFX.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    e.currentTarget.textContent = 'sound: ' + (SFX.on ? 'on' : 'off');
-    e.currentTarget.setAttribute('aria-pressed', SFX.on);
-    SFX.tick();
-  });
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
@@ -97,14 +69,12 @@
             needle.setAttribute('transform', `translate(${110 + 600 * o.p},${s % 2 ? 108 : 64})`);
             count.textContent = 'thread ' + String(Math.round(o.p * 100)).padStart(3, '0') + '%';
             gsap.set(mid, { x: (Math.random() - .5) * 4, y: (Math.random() - .5) * 4 });
-            SFX.tick();
           }
         })
         .set(mid, { x: 0, y: 0 })
         .to(needle, { opacity: 0, duration: .2 })
         .to(zip, { clipPath: 'inset(0 0 0% 0)', duration: .45, ease: 'power2.in' })
         .to(mid, { opacity: 0, duration: .25 })
-        .add(() => SFX.rustle())
         .to(cl, { xPercent: -103, duration: 1, ease: 'power4.inOut' }, 'rip')
         .to(cr, { xPercent: 103, duration: 1, ease: 'power4.inOut' }, 'rip')
         .to(zip, { opacity: 0, duration: .3 }, 'rip');
@@ -115,13 +85,11 @@
       cur.classList.remove('open');
       gsap.timeline({ onComplete: res })
         .to([cl, cr], { xPercent: 0, duration: .55, ease: 'expo.inOut' })
-        .add(() => { SFX.thud(); })
         .fromTo(zip, { opacity: 1, clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .22, ease: 'power2.out' }, '-=.08');
     });
   }
   function curtainOpen() {
     return new Promise(res => {
-      SFX.rustle();
       gsap.timeline({ onComplete() { cur.classList.add('open'); res(); } })
         .to(zip, { opacity: 0, duration: .25 })
         .to(cl, { xPercent: -103, duration: .75, ease: 'expo.inOut' }, '<')
@@ -176,10 +144,10 @@
   let tags = [];
   function tagsFrame() {
     if (!tags.length) return;
-    const sv = lenis ? lenis.velocity : 0, mob = FINE ? 1 : .5;
+    const sv = lenis ? lenis.velocity : 0, mob = FINE ? 1 : .5, lim = innerWidth < 760 ? .18 : .5;
     for (const t of tags) {
       t.v += sv * .0007 * mob + M.dx * .00012;
-      t.v = (t.v - .022 * Math.sin(t.a)) * .972; t.a += t.v;
+      t.v = (t.v - .022 * Math.sin(t.a)) * .972; t.a += t.v; if (Math.abs(t.a) > lim) { t.a = Math.sign(t.a) * lim; t.v *= -.4; }
       if (Math.abs(t.v) < .0002 && Math.abs(Math.sin(t.a)) < .0005) { if (t.rest) continue; t.rest = true; } else t.rest = false;
       t.el.style.transform = `rotate(${t.a.toFixed(4)}rad)`;
     }
@@ -192,12 +160,12 @@
     for (let i = 0; i < 26; i++) rope.push({ x: M.x, y: M.y, px: M.x, py: M.y });
     const fit = () => { const r = 1; cv.width = innerWidth * r; cv.height = innerHeight * r; cx.setTransform(r, 0, 0, r, 0, 0); };
     fit(); addEventListener('resize', fit);
-    addEventListener('pointerdown', () => { marks.push({ x: M.x, y: M.y, a: nang, t: performance.now() }); SFX.tick(); });
+    addEventListener('pointerdown', () => marks.push({ x: M.x, y: M.y, a: nang, t: performance.now() }));
   }
   function cursorFrame() {
     if (!cursorOn) return;
     const seg = 7;
-    rope[0].x = M.x; rope[0].y = M.y;
+    rope[0].x = M.x - Math.cos(nang) * 26; rope[0].y = M.y - Math.sin(nang) * 26;
     for (let i = 1; i < rope.length; i++) { const p = rope[i], vx = (p.x - p.px) * .9, vy = (p.y - p.py) * .9; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + .45; }
     for (let k = 0; k < 3; k++) for (let i = 1; i < rope.length; i++) {
       const a = rope[i - 1], b = rope[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001, f = (d - seg) / d;
@@ -216,16 +184,16 @@
     const tx = rope[0].x - rope[3].x, ty = rope[0].y - rope[3].y;
     if (Math.hypot(tx, ty) > 2) { let da = Math.atan2(ty, tx) - nang; da = Math.atan2(Math.sin(da), Math.cos(da)); nang += da * .25; }
     cx.save(); cx.translate(M.x, M.y); cx.rotate(nang);
-    cx.fillStyle = 'rgba(43,43,43,.2)'; cx.beginPath(); cx.moveTo(3, 5); cx.lineTo(22, 3); cx.lineTo(33, 5); cx.lineTo(22, 7); cx.fill();
-    cx.fillStyle = '#2B2B2B'; cx.beginPath(); cx.moveTo(-1, 0); cx.lineTo(18, -2.6); cx.lineTo(31, 0); cx.lineTo(18, 2.6); cx.fill();
-    cx.fillStyle = '#F2EBDD'; cx.beginPath(); cx.ellipse(4, 0, 3, .9, 0, 0, 7); cx.fill();
+    cx.fillStyle = 'rgba(43,43,43,.2)'; cx.beginPath(); cx.moveTo(3, 5); cx.lineTo(-12, 3); cx.lineTo(-27, 5); cx.lineTo(-12, 7); cx.fill();
+    cx.fillStyle = '#2B2B2B'; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-13, -2.6); cx.lineTo(-31, 0); cx.lineTo(-13, 2.6); cx.fill();
+    cx.fillStyle = '#F2EBDD'; cx.beginPath(); cx.ellipse(-26, 0, 3, .9, 0, 0, 7); cx.fill();
     cx.restore();
   }
 
   /* ---------- easter egg: loose scraps blown across the screen ---------- */
   let lastGust = 0;
   function gust() {
-    const now = performance.now(); if (RM || now - lastGust < 2600) return; lastGust = now; SFX.rustle();
+    const now = performance.now(); if (RM || !FINE || now - lastGust < 2600) return; lastGust = now;
     const cols = ['#2E3A4F', '#C9A13B', '#2B2B2B', '#D8CDB4', '#9C5B3C'];
     for (let i = 0; i < 18; i++) {
       const el = document.createElement('div'), th = i % 3 === 0; el.className = 'scrap';
@@ -261,7 +229,7 @@
     // embroidered headings stitch themselves in
     $$('.emb', app).forEach(el => {
       if (RM) return;
-      gsap.fromTo(el, { clipPath: 'inset(-20% 100% -20% -5%)' }, { clipPath: 'inset(-20% -5% -20% -5%)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 88%' }, onStart: () => SFX.tick() });
+      gsap.fromTo(el, { clipPath: 'inset(-20% 100% -20% -5%)' }, { clipPath: 'inset(-20% -5% -20% -5%)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
     // patches fly in, land, and get sewn down
     if (RM) $$('.patch', app).forEach(e => e.classList.add('sewn'));
@@ -269,7 +237,7 @@
       start: 'top 94%', once: true,
       onEnter: els => gsap.fromTo(els,
         { x: i => (i % 2 ? 1 : -1) * (40 + Math.random() * 60), y: 90, rotation: () => (Math.random() - .5) * 16, opacity: 0 },
-        { x: 0, y: 0, rotation: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .07, onComplete() { els.forEach(e => e.classList.add('sewn')); SFX.tick(); } })
+        { x: 0, y: 0, rotation: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .07, onComplete() { els.forEach(e => e.classList.add('sewn')); } })
     });
     // stitched dividers, a different stitch each time
     $$('.divider', app).forEach(el => {
@@ -287,7 +255,7 @@
     $$('.tile', app).forEach(tile => {
       const u = $('.unpick', tile); if (!$('.flap', u)) return;
       if (FINE && !RM) {
-        const on = () => { u.classList.add('open'); SFX.rustle(); }, off = () => u.classList.remove('open');
+        const on = () => u.classList.add('open'), off = () => u.classList.remove('open');
         tile.addEventListener('mouseenter', on); tile.addEventListener('mouseleave', off);
         tile.addEventListener('focus', on); tile.addEventListener('blur', off);
       } else if (RM) u.classList.add('open'); else io.observe(u);
@@ -295,7 +263,7 @@
     // "rehomed" stamps slam down
     const sio = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; sio.unobserve(e.target);
-      setTimeout(() => { e.target.classList.add('in'); (e.target.closest('.tile') || e.target.parentNode).classList.add('thud'); SFX.thud(); }, 700);
+      setTimeout(() => { e.target.classList.add('in'); (e.target.closest('.tile') || e.target.parentNode).classList.add('thud'); }, 700);
     }), { threshold: .6 });
     $$('.stamp', app).forEach(s => sio.observe(s));
     cleanup.push(() => { io.disconnect(); sio.disconnect(); });
@@ -311,14 +279,17 @@
 
   const Init = {
     home() {
-      const wrap = $('#cloth'), hint = $('[data-finehint]');
-      if (!FINE && hint) hint.textContent = 'go on, push the cloth';
-      if (!RM && window.THREE && window.Cloth) { try { const c = Cloth(wrap, wrap.dataset.src); cleanup.push(c.destroy); } catch (e) { wrap.classList.remove('live'); if (hint) hint.remove(); } }
-      else if (hint) hint.remove();
+      const stack = $('.hero-stack');
+      if (stack && !RM) {
+        gsap.from($$('.hs-card', stack), { y: 60, opacity: 0, rotation: 0, duration: 1.1, ease: 'expo.out', stagger: .12, delay: .15 });
+        const shots = $$('.hs-front img', stack); let i = 0;
+        if (shots.length > 1) { const id = setInterval(() => { shots[i].classList.remove('on'); i = (i + 1) % shots.length; shots[i].classList.add('on'); }, 3800); cleanup.push(() => clearInterval(id)); }
+      }
       const reel = $('.reel'), track = $('.reel-track');
-      if (!RM) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: reel, pin: true, scrub: .6, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
+      if (!FINE || innerWidth < 760) reel.classList.add('flat');
+      else if (!RM) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: reel, pin: true, scrub: .6, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
       const ba = $('.ba'), range = ba && $('input', ba);
-      if (range) range.addEventListener('input', () => { ba.style.setProperty('--x', range.value + '%'); if (range.value % 5 === 0) SFX.tick(); });
+      if (range) range.addEventListener('input', () => { ba.style.setProperty('--x', range.value + '%'); });
     },
     shop() {
       const st = { type: 'all', sizes: new Set(), avail: false }, tiles = $$('#shopgrid .tile'), btns = $$('.filters button');
@@ -330,7 +301,6 @@
         const state = RM ? null : Flip.getState(tiles);
         tiles.forEach(t => { t.classList.toggle('hide', !match(t)); if (!RM) t.classList.remove('sewn'); });
         $('#empty').classList.toggle('show', !tiles.some(match));
-        SFX.rustle();
         if (state) Flip.from(state, {
           duration: .7, ease: 'expo.inOut', stagger: .02, absolute: true,
           onEnter: els => gsap.fromTo(els, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .5 }),
@@ -369,8 +339,8 @@
             const r = main.getBoundingClientRect(), b = bag.getBoundingClientRect(), fly = main.cloneNode();
             fly.className = 'fly'; fly.removeAttribute('id'); fly.alt = '';
             fly.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-            document.body.appendChild(fly); SFX.rustle();
-            gsap.timeline({ onComplete() { fly.remove(); SFX.thud(); } })
+            document.body.appendChild(fly);
+            gsap.timeline({ onComplete() { fly.remove(); } })
               .to(fly, { scaleX: .5, duration: .22, ease: 'power2.in', transformOrigin: '0 50%' })
               .to(fly, { scaleY: .5, duration: .22, ease: 'power2.in' })
               .to(fly, { x: b.left - r.left, y: b.top - r.top - r.height * .25, scaleX: .06, scaleY: .06, rotation: 20, duration: .65, ease: 'power3.in' })

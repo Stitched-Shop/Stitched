@@ -33,6 +33,15 @@
   const ICONS = [ICON.found, ICON.unpicked, ICON.stitched, ICON.yours];
   const reelPanel = (st, i, all) => `<div class="reel-panel"><div><span class="num">${String(i + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}</span><h2>${t(st.title)}</h2><p>${t(st.text)}</p></div>${ICONS[i % 4]}</div>`;
 
+  function heroStack(p) {
+    const shots = (p.views.length ? p.views.map(v => v.src) : [imgFor(p, 0), imgFor(p, 1)]).slice(0, 6);
+    return `<a class="hero-stack" href="#/product/${p.id}" aria-label="${esc(p.name)}, a reworked ${p.type}. see the piece">
+        <div class="hs-card hs-back" aria-hidden="true"><div class="hs-win"><img src="${esc(shots[1] || shots[0])}" alt=""></div></div>
+        <div class="hs-card hs-front"><div class="hs-win">${shots.map((s, i) => `<img src="${esc(s)}" alt=""${i ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div>
+          <span class="hs-label mono">${esc(p.name)} · 1 of 1 · size ${esc(p.size)}</span></div>
+      </a>`;
+  }
+
   const Pages = {};
 
   Pages.home = () => {
@@ -47,12 +56,8 @@
         <h1 class="emb huge">${t(h.heading)}</h1>
         <p class="lede">${t(h.intro)}</p>
         <a class="btn" href="#/shop">${t(h.button)}</a>
-        <p class="hand hero-note" data-finehint>go on, grab the cloth →</p>
       </div>
-      <div class="hero-cloth" id="cloth" data-src="${imgFor(hero, 0)}">
-        <div class="rail" aria-hidden="true"></div>
-        <img src="${imgFor(hero, 0)}" alt="${esc(hero.name)}, a reworked ${hero.type}">
-      </div>
+      ${heroStack(hero)}
     </section>
     ${divider('running')}
     <section class="sec">
