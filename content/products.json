@@ -1,28 +1,5 @@
 [
   {
-    "name": "Denim Hood",
-    "type": "hoodie",
-    "size": "XL",
-    "price": "15",
-    "sold": false,
-    "photo": "/images/uploads/simon-001.webp",
-    "closeup": "/images/uploads/glen-2.webp",
-    "gallery": [
-      "/images/uploads/glen-3.webp",
-      "/images/uploads/glen-4.webp",
-      "/images/uploads/glen-5.webp",
-      "/images/uploads/glen-6.webp"
-    ],
-    "before": "",
-    "description": "grey zip-up hoodie with the inside of the hood lined in tartan. hood down, it's a classic. hood up, it's yours.",
-    "origin": "found on vinted.",
-    "materials": "",
-    "care": "",
-    "chest": "",
-    "length": "",
-    "sleeve": ""
-  },
-  {
     "name": "Whale Shark Hoodie",
     "type": "hoodie",
     "size": "M",
@@ -39,6 +16,29 @@
     "before": "",
     "description": "Pullover hoodie with a whale shark cut into the back, raw-edged, over a panel of textured blue like deep water. clean from the front. the good bit's behind you.",
     "origin": "",
+    "materials": "",
+    "care": "",
+    "chest": "",
+    "length": "",
+    "sleeve": ""
+  },
+  {
+    "name": "Denim Hood",
+    "type": "hoodie",
+    "size": "XL",
+    "price": "15",
+    "sold": false,
+    "photo": "/images/uploads/simon-001.webp",
+    "closeup": "/images/uploads/glen-2.webp",
+    "gallery": [
+      "/images/uploads/glen-3.webp",
+      "/images/uploads/glen-4.webp",
+      "/images/uploads/glen-5.webp",
+      "/images/uploads/glen-6.webp"
+    ],
+    "before": "",
+    "description": "grey zip-up hoodie with the inside of the hood lined in tartan. hood down, it's a classic. hood up, it's yours.",
+    "origin": "found on vinted.",
     "materials": "",
     "care": "",
     "chest": "",
