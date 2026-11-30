@@ -182,8 +182,8 @@ html.has-cursor #cursor{display:block}
 
 /* reel */
 .reel{position:relative;z-index:2;background-color:var(--navy);background-image:var(--weave);color:var(--cream);overflow:hidden}
-.reel-track{display:flex;width:max-content;height:100vh}
-.reel-panel{width:100vw;height:100vh;padding:6rem var(--gut) 3rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;position:relative}
+.reel-track{display:flex;width:max-content;height:100vh;height:100svh}
+.reel-panel{width:100vw;height:100vh;height:100svh;padding:6rem var(--gut) 3rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;position:relative}
 .reel-panel + .reel-panel{border-left:3px dashed var(--must)}
 .reel-panel .num{font:500 .9rem var(--f-m);color:var(--must)}
 .reel-panel h2{font-size:clamp(3.4rem,13vw,12rem);font-weight:900}

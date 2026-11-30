@@ -15,6 +15,8 @@
   if (!RM && window.Lenis) {
     lenis = new Lenis({ lerp: .085 });
     lenis.on('scroll', ScrollTrigger.update);
+    ScrollTrigger.addEventListener('refresh', () => lenis.resize());
+    new ResizeObserver(() => lenis.resize()).observe(document.body);
     window.__lenis = lenis;
     gsap.ticker.lagSmoothing(0);
   }
@@ -286,8 +288,7 @@
         if (shots.length > 1) { const id = setInterval(() => { shots[i].classList.remove('on'); i = (i + 1) % shots.length; shots[i].classList.add('on'); }, 3800); cleanup.push(() => clearInterval(id)); }
       }
       const reel = $('.reel'), track = $('.reel-track');
-      if (!FINE || innerWidth < 760) reel.classList.add('flat');
-      else if (!RM) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: reel, pin: true, scrub: .6, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
+      if (!RM) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: reel, pin: true, anticipatePin: 1, scrub: FINE ? .6 : .3, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
       const ba = $('.ba'), range = ba && $('input', ba);
       if (range) range.addEventListener('input', () => { ba.style.setProperty('--x', range.value + '%'); });
     },
