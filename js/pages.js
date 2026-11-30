@@ -14,7 +14,7 @@
   function tile(p, i, a, open) {
     return `<a class="patch tile" href="#/product/${p.id}" style="--r:${rot(i)}deg" data-type="${p.type}" data-size="${p.size}" data-sold="${p.sold ? 1 : 0}">
       <div class="unpick">
-        <img loading="lazy" src="${imgFor(p, 0)}" alt="${esc(p.name)}, a reworked patchwork ${p.type}, size ${p.size}">
+        <img loading="lazy" src="${imgFor(p, 0)}" alt="${esc(p.name)}, a reworked ${p.type}, size ${p.size}">
         ${open === true ? '' : `<div class="flap flap-l"><span class="mono">1 of 1</span></div><div class="flap flap-r"><span class="mono">${p.type}</span></div>
         <div class="useam" aria-hidden="true">${stitches()}</div>`}
         ${p.sold ? '<div class="stamp">rehomed</div>' : ''}
@@ -51,7 +51,7 @@
       </div>
       <div class="hero-cloth" id="cloth" data-src="${imgFor(hero, 0)}">
         <div class="rail" aria-hidden="true"></div>
-        <img src="${imgFor(hero, 0)}" alt="${esc(hero.name)}, a reworked patchwork ${hero.type}">
+        <img src="${imgFor(hero, 0)}" alt="${esc(hero.name)}, a reworked ${hero.type}">
       </div>
     </section>
     ${divider('running')}
@@ -64,7 +64,7 @@
         ${(h.steps || []).map(reelPanel).join('')}
       </div>
     </section>
-    <section class="sec">
+    ${hero.images[0] && !hero.images[2] ? '' : `<section class="sec">
       <div class="two">
         <div>
           <h2 class="emb big" data-seam>${t(h.before_after_heading)}</h2>
@@ -81,7 +81,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section>`}
     ${divider('zigzag')}
     <section class="sec navy">
       <div class="two">
@@ -95,7 +95,7 @@
     ${divider('cross')}
     <section class="sec">
       <div class="sec-head"><h2 class="emb big" data-seam>${t(h.social_heading)}</h2><p class="mono socials">${link(g.instagram_url, 'instagram ' + (g.instagram_handle || ''))}${link(g.tiktok_url, 'tiktok ' + (g.tiktok_handle || ''))}</p></div>
-      <div class="pols">${D.products.slice(0, 6).map((p, i) => `<a class="patch pol" href="#/product/${p.id}" style="--r:${rot(i, 3) * 2}deg"><img loading="lazy" src="${imgFor(p, i % 2)}" alt="${esc(p.name)} ${p.type} on our feed"><span>${esc(p.name)}</span></a>`).join('')}</div>
+      <div class="pols">${D.products.slice(0, 6).map((p, i) => `<a class="patch pol" href="#/product/${p.id}" style="--r:${rot(i, 3) * 2}deg"><img loading="lazy" src="${p.views[i % 2] ? p.views[i % 2].src : imgFor(p, i % 2)}" alt="${esc(p.name)} ${p.type} on our feed"><span>${esc(p.name)}</span></a>`).join('')}</div>
     </section>`;
   };
 
@@ -127,11 +127,11 @@
       <div class="prod">
         <div>
           <div class="gal-main" id="gal">
-            <div class="tilt"><img id="mainimg" src="${imgFor(p, 0)}" alt="${esc(p.name)}, a reworked patchwork ${p.type}">${p.sold ? '<div class="stamp">rehomed</div>' : ''}</div>
+            <div class="tilt"><img id="mainimg" src="${imgFor(p, 0)}" alt="${esc(p.name)}, a reworked ${p.type}">${p.sold ? '<div class="stamp">rehomed</div>' : ''}</div>
             <div class="loupe" aria-hidden="true"></div>
           </div>
           <div class="thumbs">
-            ${['the piece', 'stitching close-up', 'the original'].map((l, i) => `<button aria-pressed="${i === 0}" data-i="${i}"><img loading="lazy" src="${imgFor(p, i)}" alt="${l}"></button>`).join('')}
+            ${(p.views.length ? p.views : ['the piece', 'stitching close-up', 'the original'].map((label, i) => ({ src: imgFor(p, i), label }))).map((v, i, a) => a.length < 2 ? '' : `<button aria-pressed="${i === 0}" data-src="${esc(v.src)}"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.label)}"></button>`).join('')}
           </div>
         </div>
         <div>
@@ -145,12 +145,9 @@
               <p class="done" id="added" aria-live="polite"></p>
             </div>
           </div>
-          <h2 class="sub">measurements (laid flat)</h2>
+          <h2 class="sub">${m.chest || m.length || m.sleeve ? 'measurements (laid flat)' : 'size'}</h2>
           <table class="meas mono"><tbody>
-            <tr><th scope="row">size</th><td>${p.size}</td></tr>
-            <tr><th scope="row">chest</th><td>${esc(m.chest)}</td></tr>
-            <tr><th scope="row">length</th><td>${esc(m.length)}</td></tr>
-            <tr><th scope="row">sleeve</th><td>${esc(m.sleeve)}</td></tr>
+            ${[['size', p.size], ['chest', m.chest], ['length', m.length], ['sleeve', m.sleeve]].filter(r => r[1]).map(r => `<tr><th scope="row">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}
           </tbody></table>
           ${p.origin ? `<div class="note"><h2 class="sub" style="margin-top:0">where it came from</h2><p class="hand" style="margin:0">${t(p.origin)}</p></div>` : ''}
           ${p.materials ? `<h2 class="sub">materials</h2><p>${t(p.materials)}</p>` : ''}

@@ -52,9 +52,16 @@ collections:
               - { name: size, label: Size, widget: select, options: [XS, S, M, L, XL, XXL], default: M }
               - { name: price, label: "Price (£)", widget: string, hint: "Just the number, e.g. 45" }
               - { name: sold, label: "Sold (shows the “rehomed” stamp)", widget: boolean, default: false }
-              - { name: photo, label: Main photo, widget: image, required: false, hint: "Portrait (4:5) works best. Leave empty to show a placeholder." }
-              - { name: closeup, label: Stitching close-up, widget: image, required: false }
-              - { name: before, label: "Before photo (the original piece)", widget: image, required: false }
+              - { name: photo, label: Main photo, widget: image, required: false, hint: "Portrait works best. Shown first in the shop." }
+              - { name: closeup, label: Close-up photo, widget: image, required: false, hint: "The detail you're proudest of, e.g. the stitching or a lining." }
+              - name: gallery
+                label: More photos
+                label_singular: photo
+                widget: list
+                required: false
+                hint: "As many extra photos as you like. Drag to change the order."
+                field: { name: image, label: Photo, widget: image }
+              - { name: before, label: "Before photo (the original piece)", widget: image, required: false, hint: "Optional. Leave empty if you don't have one." }
               - { name: description, label: Description, widget: text, required: false, hint: "One or two sentences about the piece." }
               - { name: origin, label: Where it came from, widget: text, required: false }
               - { name: materials, label: Materials, widget: string, required: false }

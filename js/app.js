@@ -317,8 +317,8 @@
       else if (hint) hint.remove();
       const reel = $('.reel'), track = $('.reel-track');
       if (!RM) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: reel, pin: true, scrub: .6, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
-      const ba = $('.ba'), range = $('input', ba);
-      range.addEventListener('input', () => { ba.style.setProperty('--x', range.value + '%'); if (range.value % 5 === 0) SFX.tick(); });
+      const ba = $('.ba'), range = ba && $('input', ba);
+      if (range) range.addEventListener('input', () => { ba.style.setProperty('--x', range.value + '%'); if (range.value % 5 === 0) SFX.tick(); });
     },
     shop() {
       const st = { type: 'all', sizes: new Set(), avail: false }, tiles = $$('#shopgrid .tile'), btns = $$('.filters button');
@@ -345,7 +345,7 @@
       const setLoupe = () => { loupe.style.backgroundImage = `url("${main.src}")`; };
       setLoupe();
       $$('.thumbs button').forEach(b => b.addEventListener('click', () => {
-        main.src = imgFor(p, +b.dataset.i); setLoupe();
+        main.src = b.dataset.src; setLoupe();
         $$('.thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b));
       }));
       if (FINE && !RM) {

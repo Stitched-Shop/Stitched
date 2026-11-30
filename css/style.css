@@ -215,7 +215,7 @@ html.has-cursor #cursor{display:block}
 .loupe{position:absolute;width:190px;height:190px;border-radius:50%;border:6px solid var(--char);outline:2px solid var(--must);outline-offset:-10px;pointer-events:none;
   background-repeat:no-repeat;background-color:var(--cream2);box-shadow:0 18px 26px -8px rgba(0,0,0,.55),inset 0 0 24px rgba(0,0,0,.35);opacity:0;scale:.6;transition:opacity .2s,scale .25s;z-index:6;translate:-50% -50%}
 .gal-main:hover .loupe{opacity:1;scale:1}
-.thumbs{display:flex;gap:.8rem;margin-top:1rem}
+.thumbs{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
 .thumbs button{padding:0;border:2px dashed transparent;background:none;width:84px}
 .thumbs button[aria-pressed="true"]{border-color:var(--navy)}
 .thumbs img{aspect-ratio:4/5;object-fit:cover}

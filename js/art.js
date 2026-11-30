@@ -47,6 +47,7 @@
   window.imgFor = function (p, i) {
     i = i || 0;
     if (p.images && p.images[i]) return p.images[i];
+    if (p.images && p.images[0] && i !== 2) return p.images[0];
     const k = p.id + i;
     if (!cache[k]) cache[k] = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg(p, { detail: i === 1, plain: i === 2 }));
     return cache[k];
