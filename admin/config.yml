@@ -122,8 +122,10 @@ collections:
         label: Drops page
         file: content/drops.json
         fields:
-          - { name: next_drop, label: Next drop date and time, widget: datetime }
+          - { name: show_countdown, label: Show the countdown, widget: boolean, default: false, hint: "Turn on to show the countdown clock on the drops page." }
+          - { name: next_drop, label: Next drop date and time, widget: datetime, hint: "The countdown counts down to this. UK time." }
           - { name: last_drop, label: "Previous drop date (start of the progress bar)", widget: datetime }
+          - { name: countdown_off_text, label: Text when the countdown is off, widget: text, required: false, default: "the next drop is being stitched. sign up below and you'll hear first." }
           - { name: kicker, label: Small label, widget: string }
           - { name: heading, label: Heading, widget: text }
           - { name: intro, label: Intro, widget: text }

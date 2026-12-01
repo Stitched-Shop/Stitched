@@ -352,6 +352,7 @@
       }
     },
     drops() {
+      if (!$('#count')) return;
       const next = new Date(D.nextDrop).getTime(), last = new Date(D.lastDrop).getTime(), digs = {}, bars = $$('#pbar i');
       $$('.dig').forEach(d => digs[d.dataset.u] = d);
       function tick() {

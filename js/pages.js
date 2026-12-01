@@ -162,17 +162,19 @@
     </section>`;
   };
 
-  Pages.drops = () => { const dr = S('drops'); return `
+  const countdownOn = dr => dr.show_countdown === true && !isNaN(new Date(dr.next_drop).getTime());
+  Pages.drops = () => { const dr = S('drops'), on = countdownOn(dr); return `
     <section class="sec navy" style="margin-top:2rem">
       <p class="mono kicker">${t(dr.kicker)}</p>
       <h1 class="emb huge" data-seam>${t(dr.heading)}</h1>
       <p class="lede">${t(dr.intro)}</p>
-      <div class="count" id="count" aria-live="off">
+      ${on ? `<div class="count" id="count" aria-live="off">
         ${[['d', 'days'], ['h', 'hours'], ['m', 'mins'], ['s', 'secs']].map(u => `<div class="cu"><svg viewBox="0 0 220 170" aria-hidden="true"><text class="dig" data-u="${u[0]}" x="110" y="150" text-anchor="middle">00</text></svg><span class="mono">${u[1]}</span></div>`).join('')}
       </div>
       <p class="mono" id="countsr" style="position:absolute;left:-9999px"></p>
       <div class="pbar" id="pbar" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
-      <p class="mono" id="plabel">sewing the next drop</p>
+      <p class="mono" id="plabel">sewing the next drop</p>` : `
+      <p class="hand drop-soon">${t(dr.countdown_off_text || 'the next drop is being stitched. sign up below and you\'ll hear first.')}</p>`}
     </section>
     ${divider('blanket')}
     <section class="sec">
