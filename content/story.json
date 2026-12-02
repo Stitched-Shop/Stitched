@@ -1,20 +1,20 @@
 {
   "kicker": "cockermouth, cumbria",
   "heading": "our story",
-  "intro": "stitched. is a Young Enterprise student company at Cockermouth School. we design, sew, photograph and sell every piece ourselves.",
-  "intro_more": "it started with a simple idea: there are already enough good clothes out there. they just need a second go.",
+  "intro": "stitched. is a Young Enterprise student company based at Cockermouth School.",
+  "intro_more": "it started with a simple idea: we wanted solve the issue of fas fashion by giving clothes a second life.this idea as quickly developed into our own unique branch of clothing , where we take old unwanted clothes and create a unique specialised design .",
   "team_photo": "",
   "team_caption": "the stitched. team",
   "sections": [
     {
       "heading": "secondhand first",
       "lead": "fast fashion makes too much, too quickly, and most of it ends up thrown away.",
-      "text": "we would rather start with what already exists. every stitched. piece began as a secondhand jumper or hoodie, and gets a second life instead of a bin bag."
+      "text": "we would rather start with what already exists. all our products where once second-hand unwanted clothes. by giving them a second life we are doing our part in reducing clothing waste and working towards a more sustainable life-cycle."
     },
     {
-      "heading": "where the fabric comes from",
-      "lead": "rescued scraps and secondhand pieces. that's it.",
-      "text": "our panels come from offcuts, old blankets, shirts and denim that would otherwise be thrown out. no two bits of fabric are the same, which is why no two pieces are either."
+      "heading": "so where do we get the original hoodies/jumpers from?",
+      "lead": "all our products are recycled!",
+      "text": "we get all of our jumpers/hoodies from secondhand website/ charity shops/ or donations. This means we are not only reducing the waste left over but also the waste from producing new products."
     }
   ]
 }
