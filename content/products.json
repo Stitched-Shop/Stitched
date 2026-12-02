@@ -2,7 +2,7 @@
   {
     "name": "Whale Shark Hoodie",
     "type": "hoodie",
-    "size": "S",
+    "size": "M",
     "price": "20",
     "sold": false,
     "photo": "/images/uploads/ye-photoshoot-1-016.webp",
@@ -48,7 +48,7 @@
   {
     "name": "Stussy Reworked Jumper",
     "type": "jumper",
-    "size": "M",
+    "size": "S",
     "price": "18",
     "sold": false,
     "photo": "/images/uploads/ye-photoshoot-1-010.webp",
@@ -71,7 +71,7 @@
   {
     "name": "8 Ball Hoodie",
     "type": "hoodie",
-    "size": "M",
+    "size": "L",
     "price": "15",
     "sold": false,
     "photo": "/images/uploads/ye-photoshoot-1-022.webp",
