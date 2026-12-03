@@ -76,7 +76,7 @@
     "type": "hoodie",
     "size": "L",
     "price": "20",
-    "sold": false,
+    "sold": true,
     "payment_link": "https://buy.stripe.com/3cI4gBa5v58g9o3bbyfIs04",
     "photo": "/images/uploads/ye-photoshoot-1-022.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-024.webp",
