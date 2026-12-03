@@ -1,0 +1,43 @@
+# Every few minutes, asks Stripe for new sales and ticks "sold" on those pieces.
+# Needs the STRIPE_KEY repository secret (see SETUP.md).
+name: mark sold pieces
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: mark-sold
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: mark
+        run: python3 scripts/mark-sold.py
+        env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+
+      - if: steps.mark.outputs.changed == 'yes'
+        env:
+          SOLD: ${{ steps.mark.outputs.sold }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "stitched. bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/products.json scripts/handled-sales.json
+          git commit -m "sold: $SOLD"
+          git pull --rebase
+          git push
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/pages/builds" || echo "site will rebuild on its own"
