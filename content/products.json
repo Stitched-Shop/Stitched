@@ -77,7 +77,7 @@
     "size": "L",
     "price": "15",
     "sold": false,
-    "payment_link": "",
+    "payment_link": "https://buy.stripe.com/fZu5kF7XngQY0Rx6VifIs03",
     "photo": "/images/uploads/ye-photoshoot-1-022.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-024.webp",
     "gallery": [
