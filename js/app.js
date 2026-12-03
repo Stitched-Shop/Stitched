@@ -45,6 +45,12 @@
     paint() { const n = this.list().length; $('#bagcount').textContent = n; $('.bag').classList.toggle('full', n > 0); }
   };
   Basket.paint();
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-pay]'); if (a) { try { localStorage.setItem('stitched-paying', a.dataset.pay); } catch (err) {} } }, true);
+  /* back from Stripe: https://stitchedshop.co.uk/?paid=1 */
+  if (/[?&]paid=/.test(location.search)) {
+    try { const id = localStorage.getItem('stitched-paying'); localStorage.removeItem('stitched-paying'); if (id) Basket.remove(id); } catch (err) {}
+    history.replaceState(null, '', location.pathname + '#/thanks');
+  }
 
   /* ---------- curtain: loader + rip transitions ---------- */
   const cur = $('#curtain'), cl = $('.c-l'), cr = $('.c-r'), zip = $('.c-zip'), mid = $('.c-mid');
@@ -371,20 +377,24 @@
       (function paint() {
         const l = Basket.list();
         body.innerHTML = l.length ? l.map(p => `<div class="b-item"><img src="${imgFor(p, 0)}" alt=""><div><h3>${p.name}</h3><span class="mono">1 of 1 · ${p.type} · size ${p.size}</span></div><div style="text-align:right"><div class="mono">£${p.price}</div><button class="mono" data-rm="${p.id}">remove</button></div></div>`).join('') +
-          `<div class="b-total"><span>total</span><span>${Basket.total()}</span></div><a class="btn" href="#/checkout">checkout</a>`
+          `<div class="b-total"><span>total</span><span>${Basket.total()}</span></div><p class="mono pay-note" style="margin:-.4rem 0 1.2rem">plus delivery if you choose post. collecting is free.</p><a class="btn" href="#/checkout">checkout</a>`
           : `<p class="lede">your basket is empty.</p><a class="btn" href="#/shop">go to the shop</a>`;
         $$('[data-rm]', body).forEach(b => b.addEventListener('click', () => { Basket.remove(b.dataset.rm); paint(); }));
       })();
     },
+    thanks() {
+      const n = Basket.list().length;
+      $('#thanksmore').innerHTML = n ? `<p class="mono" style="margin-bottom:1.4rem">there ${n === 1 ? 'is 1 more piece' : 'are ' + n + ' more pieces'} in your basket. <a href="#/checkout">pay for ${n === 1 ? 'it' : 'them'} →</a></p>` : '';
+    },
     checkout() {
       const l = Basket.list();
-      $('#checkoutsum').innerHTML = l.length ? l.map(p => `<div class="b-item"><img src="${imgFor(p, 0)}" alt=""><div><h3>${p.name}</h3><span class="mono">size ${p.size}</span></div><div class="mono">£${p.price}</div></div>`).join('') + `<div class="b-total"><span>total</span><span>${Basket.total()}</span></div>`
+      $('#checkoutsum').innerHTML = l.length ? l.map(p => `<div class="b-item"><img src="${imgFor(p, 0)}" alt=""><div><h3>${p.name}</h3><span class="mono">size ${p.size} · £${p.price}</span></div><div style="text-align:right">${p.pay ? `<a class="btn" href="${p.pay.replace(/"/g, '&quot;')}" data-pay="${p.id}">pay £${p.price}</a>` : '<span class="mono pay-note">message us to buy this one</span>'}</div></div>`).join('') + `<div class="b-total"><span>total</span><span>${Basket.total()}</span></div><p class="mono pay-note">plus delivery if you choose post. collecting is free.</p>`
         : `<p class="lede">nothing to check out yet.</p><a class="btn" href="#/shop">go to the shop</a>`;
     }
   };
 
   /* ---------- router ---------- */
-  const TITLES = { home: 'one of one. every time.', shop: 'the shop', product: 'a 1 of 1', drops: 'the drop', story: 'our story', faq: 'faq + contact', basket: 'your basket', checkout: 'checkout' };
+  const TITLES = { home: 'one of one. every time.', shop: 'the shop', product: 'a 1 of 1', drops: 'the drop', story: 'our story', faq: 'faq + contact', basket: 'your basket', checkout: 'checkout', thanks: 'thank you' };
   let first = true, busy = false, again = false;
   function parse() { const h = location.hash.replace(/^#\/?/, '').split('/'); return { name: Pages[h[0]] ? h[0] : 'home', arg: h[1] }; }
   async function go() {
@@ -411,5 +421,5 @@
   addEventListener('hashchange', go);
   $('.menu-btn').addEventListener('click', e => { const o = $('.nav').classList.toggle('menu-open'); e.currentTarget.setAttribute('aria-expanded', o); });
   let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { if (!busy) buildSeam(); }, 250); }).observe(app);
-  window.contentReady.then(go);
+  window.contentReady.then(() => { Basket.paint(); go(); });
 })();

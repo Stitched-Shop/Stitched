@@ -273,6 +273,8 @@ details .ans{padding:0 0 1.3rem;transform-origin:50% 0;animation:unfold .5s cubi
 .b-item h3{font-size:1.7rem;color:var(--navy)}
 .b-item button{background:none;border:0;text-decoration:underline;padding:.4rem}
 .b-total{display:flex;justify-content:space-between;align-items:baseline;padding:1.4rem 0;font:800 2rem var(--f-d);letter-spacing:-.04em}
+.buy-btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.pay-note{font-size:.78rem;opacity:.75;margin-top:.7rem}
 .pay{border:2px dashed var(--navy);padding:2.2rem;text-align:center;margin:1.6rem 0;background:var(--cream2)}
 
 /* footer */

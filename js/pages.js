@@ -146,7 +146,7 @@
           <div class="buy">
             <div class="swing lg" data-swing><span class="str"></span><div class="tag"><b>${price(p)}</b>size ${p.size}<br>1 of 1</div></div>
             <div>
-              ${p.sold ? '<button class="btn" disabled>rehomed</button>' : `<button class="btn" id="add" data-id="${p.id}">add to basket</button>`}
+              ${p.sold ? '<button class="btn" disabled>rehomed</button>' : `<div class="buy-btns">${p.pay ? `<a class="btn" href="${esc(p.pay)}" data-pay="${p.id}">buy now · ${price(p)}</a>` : ''}<button class="btn${p.pay ? ' ghost' : ''}" id="add" data-id="${p.id}">add to basket</button></div><p class="mono pay-note">${p.pay ? t(pr.delivery_note || 'UK tracked post, or collect in person. you choose at checkout.') : 'not on sale online yet. message us to buy it.'}</p>`}
               <p class="done" id="added" aria-live="polite"></p>
             </div>
           </div>
@@ -253,8 +253,17 @@
     <section class="sec"><div class="calm">
       <p class="mono"><a href="#/basket">← back to basket</a></p>
       <h1 class="mid" style="color:var(--navy);margin:1rem 0 1.5rem">checkout</h1>
+      <p class="lede">every piece is a 1 of 1, so each one is paid for on its own. on stripe's secure checkout you choose tracked post or collecting it in person, then come back here.</p>
       <div id="checkoutsum"></div>
-      <div class="pay mono">secure payment goes here<br>(Stripe or Shopify checkout placeholder)</div>
+    </div></section>`;
+
+  Pages.thanks = () => `
+    <section class="sec"><div class="calm">
+      <p class="mono kicker">order placed</p>
+      <h1 class="emb huge" data-seam>it's yours.</h1>
+      <p class="lede">thank you. stripe will email your receipt, and we'll be in touch about getting it to you.</p>
+      <div id="thanksmore"></div>
+      <a class="btn" href="#/shop">back to the shop</a>
     </div></section>`;
 
   window.Pages = Pages;

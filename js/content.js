@@ -14,7 +14,7 @@
       let id = slug(p.name); if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
       return Object.assign({}, p, {
         id, type: p.type || 'jumper', size: p.size || '', price: p.price == null || p.price === '' ? 'XX' : String(p.price).replace(/^£/, ''),
-        sold: !!p.sold, images: [p.photo || '', p.closeup || '', p.before || ''],
+        sold: !!p.sold, pay: /^https:\/\/(buy|checkout)\.stripe\.com\/[^\s"'<>]+$/.test(String(p.payment_link || '').trim()) ? String(p.payment_link).trim() : '', images: [p.photo || '', p.closeup || '', p.before || ''],
              views: [[p.photo, 'the piece'], [p.closeup, 'close-up']].concat((Array.isArray(p.gallery) ? p.gallery : []).map(g => [g && typeof g === 'object' ? g.image : g, 'another look']), [[p.before, 'the original']]).filter(v => v[0]).map(v => ({ src: v[0], label: v[1] })),
         measurements: { chest: p.chest || '', length: p.length || '', sleeve: p.sleeve || '' }
       });

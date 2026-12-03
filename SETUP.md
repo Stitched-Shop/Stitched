@@ -63,5 +63,18 @@ Tips
 - Every save is kept in GitHub's history, so nothing is ever lost. Undo by asking whoever set this up.
 
 ## Still to do before selling
-- **Checkout** is still a placeholder. The easiest next step is Stripe Payment Links (no monthly fee).
+- **Taking payment (Stripe Payment Links).** An adult (18+) must own the Stripe account. For each piece:
+  1. In Stripe go to **Payment Links → New**, add the piece as a product at its price, quantity 1.
+  2. Under **Options**, turn on **Limit the number of payments** and set it to **1**, so a 1 of 1 can't be bought twice.
+  3. Turn on **Collect customers' addresses** (shipping, United Kingdom only) and add two shipping rates: **Royal Mail Tracked 48** at £4.00 and **Collect at Cockermouth School** at £0.00. Turn on **Require phone number**.
+  4. Under **After payment**, choose **Don't show confirmation page** and enter `https://stitchedshop.co.uk/?paid=1`.
+  5. Copy the link (starts `https://buy.stripe.com/`), paste it into the piece's **Stripe payment link** box in /admin, and save.
+  6. When it sells, **Sold** ticks itself within about 5–15 minutes (see below).
+
+- **Marking pieces sold automatically.** `.github/workflows/mark-sold.yml` runs every 5 minutes. It asks Stripe for new sales and ticks **Sold** on the matching piece, then the site rebuilds. One-time setup:
+  1. In Stripe: **Developers → API keys → Create restricted key**. Name it `stitched website`. Set **Checkout Sessions: Read** and **Payment Links: Read**, leave everything else as **None**, and create it. The key starts `rk_`.
+  2. In GitHub: **Stitched-Shop/Stitched → Settings → Secrets and variables → Actions → New repository secret**. Name it `STRIPE_KEY`, paste the key and save. Never share it anywhere else.
+  3. In GitHub: **Actions → mark sold pieces → Run workflow** to check it. It should say "No new sales".
+  - If you refund a sale, untick **Sold** in /admin. It stays unticked.
+  - GitHub can run scheduled jobs a few minutes late. Stripe's one-payment limit already stops anyone buying the same piece twice in the meantime.
 - The email sign-up and contact form don't send anywhere yet.
