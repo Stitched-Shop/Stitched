@@ -5,6 +5,7 @@
     "size": "M",
     "price": "20",
     "sold": false,
+    "payment_link": "https://buy.stripe.com/14A4gBfpPgQYeIna7ufIs00",
     "photo": "/images/uploads/ye-photoshoot-1-016.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-019.webp",
     "gallery": [
@@ -28,6 +29,7 @@
     "size": "XL",
     "price": "20",
     "sold": false,
+    "payment_link": "",
     "photo": "/images/uploads/simon-001.webp",
     "closeup": "/images/uploads/glen-2.webp",
     "gallery": [
@@ -51,6 +53,7 @@
     "size": "S",
     "price": "18",
     "sold": false,
+    "payment_link": "",
     "photo": "/images/uploads/ye-photoshoot-1-010.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-013.webp",
     "gallery": [
@@ -74,6 +77,7 @@
     "size": "L",
     "price": "15",
     "sold": false,
+    "payment_link": "",
     "photo": "/images/uploads/ye-photoshoot-1-022.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-024.webp",
     "gallery": [
