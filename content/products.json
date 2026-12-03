@@ -29,7 +29,7 @@
     "size": "XL",
     "price": "20",
     "sold": false,
-    "payment_link": "",
+    "payment_link": "https://buy.stripe.com/dRmdRb6TjgQYeInfrOfIs01",
     "photo": "/images/uploads/simon-001.webp",
     "closeup": "/images/uploads/glen-2.webp",
     "gallery": [
