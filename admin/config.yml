@@ -173,7 +173,7 @@ collections:
           - { name: contact_thanks, label: Message after sending, widget: string }
 
       - name: general
-        label: Socials + footer
+        label: Socials, footer + stats
         file: content/general.json
         fields:
           - { name: instagram_handle, label: Instagram name, widget: string }
@@ -182,3 +182,4 @@ collections:
           - { name: tiktok_url, label: TikTok link, widget: string, required: false }
           - { name: footer_line, label: Footer line, widget: string }
           - { name: footer_tagline, label: Footer tagline, widget: string }
+          - { name: analytics_id, label: "Visitor stats: Umami Website ID", widget: string, required: false, hint: "From cloud.umami.is → Settings → Websites → Edit. Looks like 1a2b3c4d-5e6f-.... Leave empty to switch stats off." }

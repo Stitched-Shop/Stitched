@@ -38,17 +38,17 @@
   const Basket = {
     items: (() => { try { return JSON.parse(localStorage.getItem('stitched-basket') || '[]'); } catch (e) { return []; } })(),
     save() { try { localStorage.setItem('stitched-basket', JSON.stringify(this.items)); } catch (e) {} this.paint(); },
-    add(id) { if (!this.items.includes(id)) this.items.push(id); this.save(); },
+    add(id) { if (!this.items.includes(id)) { this.items.push(id); track('add to basket', { piece: id }); } this.save(); },
     remove(id) { this.items = this.items.filter(x => x !== id); this.save(); },
     list() { return this.items.map(id => D.products.find(p => p.id === id)).filter(p => p && !p.sold); },
     total() { const l = this.list(), n = l.map(p => parseFloat(p.price)); return l.length && n.every(x => !isNaN(x)) ? '£' + n.reduce((a, b) => a + b, 0).toFixed(2).replace(/\.00$/, '') : '£XX'; },
     paint() { const n = this.list().length; $('#bagcount').textContent = n; $('.bag').classList.toggle('full', n > 0); }
   };
   Basket.paint();
-  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-pay]'); if (a) { try { localStorage.setItem('stitched-paying', a.dataset.pay); } catch (err) {} } }, true);
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-pay]'); if (a) { track('pay clicked', { piece: a.dataset.pay }); try { localStorage.setItem('stitched-paying', a.dataset.pay); } catch (err) {} } }, true);
   /* back from Stripe: https://stitchedshop.co.uk/?paid=1 */
   if (/[?&]paid=/.test(location.search)) {
-    try { const id = localStorage.getItem('stitched-paying'); localStorage.removeItem('stitched-paying'); if (id) Basket.remove(id); } catch (err) {}
+    try { const id = localStorage.getItem('stitched-paying'); localStorage.removeItem('stitched-paying'); track('order placed', { piece: id || 'unknown' }); if (id) Basket.remove(id); } catch (err) {}
     history.replaceState(null, '', location.pathname + '#/thanks');
   }
 
@@ -379,7 +379,7 @@
         body.innerHTML = l.length ? l.map(p => `<div class="b-item"><img src="${imgFor(p, 0)}" alt=""><div><h3>${p.name}</h3><span class="mono">1 of 1 · ${p.type} · size ${p.size}</span></div><div style="text-align:right"><div class="mono">£${p.price}</div><button class="mono" data-rm="${p.id}">remove</button></div></div>`).join('') +
           `<div class="b-total"><span>total</span><span>${Basket.total()}</span></div><p class="mono pay-note" style="margin:-.4rem 0 1.2rem">plus delivery if you choose post. collecting is free.</p><a class="btn" href="#/checkout">checkout</a>`
           : `<p class="lede">your basket is empty.</p><a class="btn" href="#/shop">go to the shop</a>`;
-        $$('[data-rm]', body).forEach(b => b.addEventListener('click', () => { Basket.remove(b.dataset.rm); paint(); }));
+        $$('[data-rm]', body).forEach(b => b.addEventListener('click', () => { track('remove from basket', { piece: b.dataset.rm }); Basket.remove(b.dataset.rm); paint(); }));
       })();
     },
     thanks() {
@@ -405,6 +405,7 @@
     teardown();
     app.innerHTML = SEAM_SVG + Pages[name](arg);
     document.title = 'stitched. — ' + TITLES[name];
+    track(null, { url: '/' + (name === 'home' ? '' : name + (arg ? '/' + arg : '')), title: document.title });
     $$('.nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + name));
     const toTop = () => { scrollTo(0, 0); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); };
     ScrollTrigger.clearScrollMemory(); toTop();
