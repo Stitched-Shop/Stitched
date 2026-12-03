@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# stitched. admin — edits the files in content/ and uploads photos to images/uploads/.
+
+backend:
+  name: github
+  repo: Stitched-Shop/Stitched
+  branch: main
+  commit_messages:
+    create: "add {{collection}} “{{slug}}”"
+    update: "update {{collection}} “{{slug}}”"
+    uploadMedia: "upload photo “{{path}}”"
+
+app_title: stitched. admin
+site_url: https://stitchedshop.co.uk
+logo:
+  src: /logo/icon.svg
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Phone photos are shrunk and converted to WebP as they upload, so the shop stays fast.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1800
+          height: 1800
+
+collections:
+  - name: shop
+    label: Products
+    icon: checkroom
+    files:
+      - name: products
+        label: All pieces
+        file: content/products.json
+        fields:
+          - name: products
+            label: Pieces
+            label_singular: piece
+            widget: list
+            root: true
+            summary: "{{name}} — {{type}}, size {{size}}, £{{price}}"
+            thumbnail: photo
+            fields:
+              - { name: name, label: Name, widget: string, hint: "Short and lowercase, e.g. harbour. Each piece needs a different name." }
+              - { name: type, label: Type, widget: select, options: [jumper, hoodie], default: jumper }
+              - { name: size, label: Size, widget: select, options: [XS, S, M, L, XL, XXL], default: M }
+              - { name: price, label: "Price (£)", widget: string, hint: "Just the number, e.g. 45" }
+              - { name: sold, label: "Sold (shows the “rehomed” stamp)", widget: boolean, default: false, hint: "Ticks itself a few minutes after it sells on Stripe. Untick it if you refund a sale." }
+              - { name: payment_link, label: Stripe payment link, widget: string, required: false, hint: "Paste this piece's buy.stripe.com link. Leave empty if it isn't on sale online yet." }
+              - { name: photo, label: Main photo, widget: image, required: false, hint: "Portrait works best. Shown first in the shop." }
+              - { name: closeup, label: Close-up photo, widget: image, required: false, hint: "The detail you're proudest of, e.g. the stitching or a lining." }
+              - name: gallery
+                label: More photos
+                label_singular: photo
+                widget: list
+                required: false
+                hint: "As many extra photos as you like. Drag to change the order."
+                field: { name: image, label: Photo, widget: image }
+              - { name: before, label: "Before photo (the original piece)", widget: image, required: false, hint: "Optional. Leave empty if you don't have one." }
+              - { name: description, label: Description, widget: text, required: false, hint: "One or two sentences about the piece." }
+              - { name: origin, label: Where it came from, widget: text, required: false }
+              - { name: materials, label: Materials, widget: string, required: false }
+              - { name: care, label: Care, widget: string, required: false, hint: "Leave empty to use the standard care text." }
+              - { name: chest, label: "Chest (laid flat)", widget: string, required: false, hint: "e.g. 56 cm" }
+              - { name: length, label: Length, widget: string, required: false }
+              - { name: sleeve, label: Sleeve, widget: string, required: false }
+
+  - name: pages
+    label: Site text
+    icon: edit_note
+    files:
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - { name: kicker, label: Small label above the heading, widget: string }
+          - { name: heading, label: Big heading, widget: text, hint: "Press Enter for a new line." }
+          - { name: intro, label: Intro, widget: text }
+          - { name: button, label: Button, widget: string }
+          - { name: hero_piece, label: "Piece shown on the cloth (its name)", widget: string, required: false, hint: "Leave empty to use the first piece." }
+          - { name: latest_heading, label: Latest drop heading, widget: string }
+          - { name: latest_button, label: Latest drop button, widget: string }
+          - name: steps
+            label: How a piece is made
+            label_singular: step
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Word, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: before_after_heading, label: Before/after heading, widget: text }
+          - { name: before_after_text, label: Before/after text, widget: text }
+          - { name: about_heading, label: About strip heading, widget: text }
+          - { name: about_text, label: About strip text, widget: text }
+          - { name: about_button, label: About strip button, widget: string }
+          - { name: social_heading, label: Social section heading, widget: string }
+
+      - name: shop
+        label: Shop page
+        file: content/shop.json
+        fields:
+          - { name: kicker, label: Small label, widget: string }
+          - { name: heading, label: Heading, widget: text }
+          - { name: empty_text, label: Text when nothing matches, widget: text }
+
+      - name: product
+        label: Product pages
+        file: content/product.json
+        fields:
+          - { name: only_one, label: "“Only one” badge", widget: string }
+          - { name: default_description, label: Description when a piece has none, widget: text }
+          - { name: available_note, label: Note on available pieces, widget: string }
+          - { name: sold_note, label: Note on sold pieces, widget: string }
+          - { name: default_care, label: Standard care text, widget: text }
+          - { name: delivery_note, label: Delivery line under the buy button, widget: string, required: false, default: "UK tracked post, or collect in person. you choose at checkout." }
+
+      - name: drops
+        label: Drops page
+        file: content/drops.json
+        fields:
+          - { name: show_countdown, label: Show the countdown, widget: boolean, default: false, hint: "Turn on to show the countdown clock on the drops page." }
+          - { name: next_drop, label: Next drop date and time, widget: datetime, hint: "The countdown counts down to this. UK time." }
+          - { name: last_drop, label: "Previous drop date (start of the progress bar)", widget: datetime }
+          - { name: countdown_off_text, label: Text when the countdown is off, widget: text, required: false, default: "the next drop is being stitched. sign up below and you'll hear first." }
+          - { name: kicker, label: Small label, widget: string }
+          - { name: heading, label: Heading, widget: text }
+          - { name: intro, label: Intro, widget: text }
+          - { name: signup_heading, label: Sign-up heading, widget: text }
+          - { name: signup_text, label: Sign-up text, widget: text }
+          - { name: signup_thanks, label: Message after signing up, widget: string }
+
+      - name: story
+        label: Our story page
+        file: content/story.json
+        fields:
+          - { name: kicker, label: Small label, widget: string }
+          - { name: heading, label: Heading, widget: text }
+          - { name: intro, label: Intro, widget: text }
+          - { name: intro_more, label: Intro (second paragraph), widget: text }
+          - { name: team_photo, label: Team photo, widget: image, required: false }
+          - { name: team_caption, label: Team photo caption, widget: string }
+          - name: sections
+            label: Sections
+            label_singular: section
+            widget: list
+            summary: "{{heading}}"
+            fields:
+              - { name: heading, label: Heading, widget: text }
+              - { name: lead, label: First line, widget: text }
+              - { name: text, label: Text, widget: text }
+
+      - name: faq
+        label: FAQ + contact page
+        file: content/faq.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - name: questions
+            label: Questions
+            label_singular: question
+            widget: list
+            summary: "{{question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+          - { name: contact_heading, label: Contact heading, widget: string }
+          - { name: contact_text, label: Contact text, widget: text }
+          - { name: contact_thanks, label: Message after sending, widget: string }
+
+      - name: general
+        label: Socials, footer + stats
+        file: content/general.json
+        fields:
+          - { name: instagram_handle, label: Instagram name, widget: string }
+          - { name: instagram_url, label: Instagram link, widget: string, required: false, hint: "e.g. https://instagram.com/stitchedshop" }
+          - { name: tiktok_handle, label: TikTok name, widget: string }
+          - { name: tiktok_url, label: TikTok link, widget: string, required: false }
+          - { name: footer_line, label: Footer line, widget: string }
+          - { name: footer_tagline, label: Footer tagline, widget: string }
+          - { name: analytics_id, label: "Visitor stats: Umami Website ID", widget: string, required: false, hint: "From cloud.umami.is → Settings → Websites → Edit. Looks like 1a2b3c4d-5e6f-.... Leave empty to switch stats off." }
