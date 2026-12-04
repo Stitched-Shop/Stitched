@@ -4,7 +4,7 @@
     "type": "hoodie",
     "size": "M",
     "price": "20",
-    "sold": false,
+    "sold": true,
     "payment_link": "https://buy.stripe.com/14A4gBfpPgQYeIna7ufIs00",
     "photo": "/images/uploads/ye-photoshoot-1-016.webp",
     "closeup": "/images/uploads/ye-photoshoot-1-019.webp",
