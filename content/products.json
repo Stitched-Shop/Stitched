@@ -26,7 +26,7 @@
   {
     "name": "Tartan Hood Hoodie",
     "type": "hoodie",
-    "size": "XL",
+    "size": "L",
     "price": "20",
     "sold": false,
     "payment_link": "https://buy.stripe.com/dRmdRb6TjgQYeInfrOfIs01",
