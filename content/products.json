@@ -93,5 +93,28 @@
     "chest": "",
     "length": "",
     "sleeve": ""
+  },
+  {
+    "name": "blue star jumper",
+    "type": "jumper",
+    "size": "S",
+    "price": "18",
+    "sold": false,
+    "payment_link": "https://buy.stripe.com/28EfZj4Lb9owbwb1AYfIs06",
+    "photo": "/images/uploads/shoot-2-013.webp",
+    "closeup": "/images/uploads/shoot-2-015.webp",
+    "gallery": [
+      "/images/uploads/shoot-2-016.webp",
+      "/images/uploads/shoot-2-014.webp",
+      "/images/uploads/shoot-2-012.webp"
+    ],
+    "before": "",
+    "description": "This is a unique star designed hoodie made by our stitched team as a one of one peice.",
+    "origin": "",
+    "materials": "",
+    "care": "",
+    "chest": "",
+    "length": "",
+    "sleeve": ""
   }
 ]
